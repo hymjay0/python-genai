@@ -143,8 +143,12 @@ class Client:
     debug_config: Config settings that control network behavior of the client.
       This is typically used when running test code.
     http_options: Http options to use for the client. These options will be
-      applied to all requests made by the client. Example usage: `client =
+      applied to all requests made by the client. This includes custom base URLs
+      for enterprise environments, API versions, headers, timeouts, and more.
+      Example usage: `client =
       genai.Client(http_options=types.HttpOptions(api_version='v1'))`.
+      For enterprise proxy configurations, use: `client =
+      genai.Client(http_options=types.HttpOptions(base_url='https://your-proxy.com/'))`.
 
   Usage for the Gemini Developer API:
 

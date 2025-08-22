@@ -1261,7 +1261,11 @@ class HttpOptions(_common.BaseModel):
 
   base_url: Optional[str] = Field(
       default=None,
-      description="""The base URL for the AI platform service endpoint.""",
+      description="""The base URL for the AI platform service endpoint. 
+      This is particularly useful for enterprise environments where traffic must go through 
+      internal proxies or custom endpoints. For Gemini API, use: 
+      'https://your-proxy.com/generativelanguage.googleapis.com/'. 
+      For Vertex AI, use: 'https://your-proxy.com/aiplatform.googleapis.com/'.""",
   )
   api_version: Optional[str] = Field(
       default=None, description="""Specifies the version of the API to use."""
@@ -1295,7 +1299,11 @@ class HttpOptionsDict(TypedDict, total=False):
   """HTTP options to be used in each of the requests."""
 
   base_url: Optional[str]
-  """The base URL for the AI platform service endpoint."""
+  """The base URL for the AI platform service endpoint. 
+  This is particularly useful for enterprise environments where traffic must go through 
+  internal proxies or custom endpoints. For Gemini API, use: 
+  'https://your-proxy.com/generativelanguage.googleapis.com/'. 
+  For Vertex AI, use: 'https://your-proxy.com/aiplatform.googleapis.com/'."""
 
   api_version: Optional[str]
   """Specifies the version of the API to use."""

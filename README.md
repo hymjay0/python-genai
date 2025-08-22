@@ -155,7 +155,69 @@ http_options = types.HttpOptions(
 client=Client(..., http_options=http_options)
 ```
 
-## Types
+### Custom Base URLs for Enterprise Environments
+
+For enterprise environments where traffic must go through internal proxies or custom endpoints, you can configure custom base URLs. This is useful when your organization has specific routing requirements or when using private service endpoints.
+
+#### Using HttpOptions (Recommended)
+
+```python
+from google import genai
+from google.genai import types
+
+# For Gemini API with custom base URL
+client = genai.Client(
+    api_key='your-api-key',
+    http_options=types.HttpOptions(
+        base_url='https://your-internal-proxy.com/generativelanguage.googleapis.com/'
+    )
+)
+
+# For Vertex AI with custom base URL
+client = genai.Client(
+    vertexai=True,
+    project='your-project-id',
+    location='us-central1',
+    http_options=types.HttpOptions(
+        base_url='https://your-internal-proxy.com/aiplatform.googleapis.com/'
+    )
+)
+```
+
+#### Using Environment Variables
+
+```bash
+# For Gemini API
+export GOOGLE_GEMINI_BASE_URL='https://your-internal-proxy.com/generativelanguage.googleapis.com/'
+
+# For Vertex AI
+export GOOGLE_VERTEX_BASE_URL='https://your-internal-proxy.com/aiplatform.googleapis.com/'
+```
+
+#### Setting Global Defaults
+
+```python
+from google.genai import _base_url
+
+# Set default base URLs for all clients
+_base_url.set_default_base_urls(
+    gemini_url='https://your-internal-proxy.com/generativelanguage.googleapis.com/',
+    vertex_url='https://your-internal-proxy.com/aiplatform.googleapis.com/'
+)
+
+# Now all clients will use these base URLs by default
+client = genai.Client(api_key='your-api-key')
+```
+
+#### Priority Order
+
+The SDK follows this priority order for base URL resolution:
+1. Base URLs set via `HttpOptions` (highest priority)
+2. Base URLs set via `set_default_base_urls()`
+3. Base URLs set via environment variables
+4. Default Google endpoints (lowest priority)
+
+### Types
 
 Parameter types can be specified as either dictionaries(`TypedDict`) or
 [Pydantic Models](https://pydantic.readthedocs.io/en/stable/model.html).
